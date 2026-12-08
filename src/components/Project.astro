@@ -7,7 +7,6 @@ import saintD from '../assets/projects/saintlinkz-home-d.webp';
 import saintM from '../assets/projects/saintlinkz-build-m.webp';
 import isko from '../assets/projects/iskohanap-logo.webp';
 import dpxD from '../assets/projects/depinoyx-home-d.webp';
-import dpxLogo from '../assets/projects/dpx-logo.webp';
 
 interface Props { project: Project; }
 const { project: p } = Astro.props;
@@ -15,8 +14,8 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
 ---
 <article class={`chapter chapter--${p.slug}`} id={p.slug} data-reveal>
   <header class="chapter__head">
-    <span class="chapter__n" aria-hidden="true">{p.n}</span>
     <div>
+      <p class="chapter__format">{p.format}</p>
       <h3 class="chapter__name">{p.name}</h3>
       <p class="chapter__tag">{p.tagline}</p>
     </div>
@@ -26,6 +25,8 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
       {p.repoNote && <li class="chapter__note">{p.repoNote}</li>}
     </ul>
   </header>
+
+  {p.slug === 'depinoyx' && <p class="chapter__lead"><strong>Not my repository.</strong> {p.role}</p>}
 
   <div class="chapter__visual">
     {p.slug === 'nobelaya' && (<>
@@ -41,7 +42,6 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
     )}
     {p.slug === 'depinoyx' && (<>
       <figure class="panel panel--wide"><Image src={dpxD} alt="DePinoyX color game prototype page: the headline DePinoy Color Game, powered by Core, on a dark background." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
-      <figure class="panel panel--logo"><Image src={dpxLogo} alt="DPX logo: an orange hexagon holding a blue cube." widths={[139, 278]} sizes="160px" loading="lazy" /></figure>
     </>)}
   </div>
 

@@ -12,7 +12,7 @@ export const profile = {
 
 export type Project = {
   slug: string;
-  n: number;
+  format: string;
   name: string;
   tagline: string;
   problem: string;
@@ -27,7 +27,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'nobelaya',
-    n: 1,
+    format: 'Group project, 2026',
     name: 'Nobelaya',
     tagline: 'A peer-to-peer online bookstore for brand-new and preloved books.',
     problem:
@@ -42,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'saintlinkz',
-    n: 2,
+    format: 'Solo build, 2026',
     name: 'SAINTLINKZ',
     tagline: 'A charm-bracelet shop where customers design the bracelet themselves.',
     problem:
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'iskohanap',
-    n: 3,
+    format: 'Own repository, 2026',
     name: 'IskoHanap',
     tagline: 'A campus lost-and-found with a claims desk behind it.',
     problem:
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'depinoyx',
-    n: 4,
+    format: 'Hackathon team, 2025',
     name: 'DePinoyX',
     tagline: 'The Filipino color game, rebuilt on-chain for a gaming hackathon.',
     problem:

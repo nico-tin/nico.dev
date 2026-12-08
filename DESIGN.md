@@ -97,7 +97,7 @@ components:
 
 **Creative North Star: "The Komiks Weekly"**
 
-The site is one issue of a Philippine komiks weekly: a broadsheet where each project is a serialized chapter set in ruled ink panels on newsprint. It is flat, printed and loud in the display face, and quiet everywhere else. Color is rationed like a spot-colour print job: black ink on grey-white paper, one vermilion plate, one yellow used for emphasis.
+The site is one issue of a Philippine komiks weekly: a broadsheet where each project is a serialized chapter set in ruled ink panels on newsprint. It is flat, printed and loud in the display face, and quiet everywhere else. Color is rationed like a spot-colour print job: black ink on grey-white paper, one vermilion plate, one yellow field.
 
 Density is moderate and structure is carried by rules, not by surfaces. Every container is a 3px ink-bordered panel with square corners and 12px white-paper gutters between panels. Halftone dots appear only inside the cover plate corner. Imagery is real screenshots and logos set into panels, never decoration.
 
@@ -119,7 +119,7 @@ A spot-colour print palette: warm newsprint, near-black ink, vermilion and yello
 - **Vermilion Ink** (#b3240d): the text-safe companion (5.4:1 on paper). Small labels on paper only: fact headings (`dt`) and path labels.
 
 ### Secondary
-- **Spot Yellow** (#f4c20d): the one-use accent. The IskoHanap chapter visual field, the skills group headings on ink, and the double focus ring halo.
+- **Spot Yellow** (#f4c20d): the one-use accent. Only the IskoHanap chapter visual field.
 
 ### Neutral
 - **Newsprint** (#e8e7df): page ground and chapter body.
@@ -128,7 +128,7 @@ A spot-colour print palette: warm newsprint, near-black ink, vermilion and yello
 - **Soft Ink** (#3a352f): secondary copy and the ink-button hover.
 
 ### Named Rules
-**The One Plate Rule.** Vermilion is a field or large type, never small body text; small red text uses Vermilion Ink. Yellow appears as one field per page plus accents on ink.
+**The One Plate Rule.** Vermilion is a field or large type, never small body text; small red text uses Vermilion Ink. Yellow appears as one field per page and nowhere else; skill headings on ink use vermilion.
 **The Rule Is The Border Rule.** Separation is a 3px ink rule (1px inside fact grids), never a tint change or a shadow.
 
 ## Typography
@@ -152,11 +152,11 @@ A spot-colour print palette: warm newsprint, near-black ink, vermilion and yello
 
 A 12-column feeling built from fractional splits: cover 7fr/5fr, section heads 5fr/7fr, About 5fr/7fr, contact 7fr/5fr. Content sits in a `.wrap` capped at 1280px with a fluid edge of clamp(16px, 4vw, 48px). Spacing is a 4px-based scale (4, 8, 12, 16, 24, 32, 48, 72, 112); sections take 72px block padding, the dark About and contact bands 112px. Panel gutters are 12px.
 
-The first viewport is a sticky 64px masthead over a vermilion cover panel and a Nobelaya screenshot panel, capped at 760px tall. Chapters alternate composition: wide plus tall panels, mirrored order, centred logo on a yellow field, wide image with an overlaid logo. Two chapters are inset by up to 96px from alternating sides. Below 1000px everything collapses to one column and facts to two; below 640px facts and skills go to one column and tall phone panels become a 240px 9:16 frame.
+The first viewport is a sticky 64px masthead over a vermilion cover panel and a Nobelaya screenshot panel, capped at 760px tall. Each chapter has its own arrangement inside one ruled-panel grammar: Nobelaya a wide plus tall panel with four fact columns; SAINTLINKZ facts running down the left beside a phone and desktop pair; IskoHanap a yellow logo plate beside its facts; DePinoyX the "Not my repository" role statement leading, then a wide prototype panel. Two chapters are inset by up to 96px from alternating sides. Below 1000px everything collapses to one column and facts to two; below 640px facts and skills go to one column and tall phone panels become a 240px 9:16 frame.
 
 ## Elevation & Depth
 
-Flat by default. Depth is conveyed by ink wells (the dark chapter visual strip behind screenshots), 3px rules and full-bleed colour bands. There are no drop shadows on containers. State feedback is a 2px lift (`translateY(-2px)`) on buttons and links and a 1.02 image scale on panel hover. Focus is a 3px ink outline with a 6px yellow halo (inverted on dark bands).
+Flat by default. Depth is conveyed by ink wells (the dark chapter visual strip behind screenshots), 3px rules and full-bleed colour bands. There are no drop shadows on containers. State feedback is a 2px lift (`translateY(-2px)`) on buttons and links and a 1.02 image scale on panel hover. Focus is a 3px ink outline with a 6px vermilion halo (paper outline on dark bands).
 
 ### Named Rules
 **The Flat-On-Paper Rule.** Containers never carry shadows; only motion and rules signal interaction.
