@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Nicolas Andrei Cervantes" description="This page does not exist.">
+  <main id="main" class="wrap lost">
+    <h1>Page not found</h1>
+    <p>That address does not lead anywhere on this site.</p>
+    <p><a class="btn btn--ink btn--lg" href={import.meta.env.BASE_URL}>Back to the portfolio</a></p>
+  </main>
+</Base>
+<style>
+  .lost { padding-block: 120px; display: grid; gap: 24px; justify-items: start; }
+  h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(3rem, 10vw, 7rem); line-height: 1; }
+</style>

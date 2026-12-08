@@ -1,0 +1,58 @@
+---
+import '@fontsource/anton/400.css';
+import '@fontsource-variable/archivo';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props { title?: string; description?: string; }
+const {
+  title = `${profile.name} | IT student and web developer`,
+  description = 'BSIT student at PUP Manila who builds practical web products: a peer-to-peer bookstore, a charm-bracelet shop, a campus lost-and-found and a Web3 color game.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('og.png', Astro.site.href.endsWith('/') ? Astro.site : Astro.site + '/').href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: Astro.site.href,
+  sameAs: [profile.github, ...(profile.linkedin ? [profile.linkedin] : [])],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Polytechnic University of the Philippines' },
+  knowsAbout: ['Web development', 'JavaScript', 'TypeScript', 'SQL', 'Information technology'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#15120f" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`.replace('//', '/')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        els.forEach((e) => e.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+        els.forEach((e) => io.observe(e));
+      }
+    </script>
+  </body>
+</html>

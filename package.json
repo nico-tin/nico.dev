@@ -1,0 +1,26 @@
+{
+  "name": "nico-dev",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nico-tin/nico.dev.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nico-tin/nico.dev/issues"
+  },
+  "homepage": "https://github.com/nico-tin/nico.dev#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module"
+}

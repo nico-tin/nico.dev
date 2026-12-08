@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Project from '../components/Project.astro';
+import { profile, projects, skills, journey } from '../data/profile';
+import nobM from '../assets/projects/nobelaya-home-m.webp';
+---
+<Base>
+  <header class="mast">
+    <div class="wrap mast__row">
+      <a class="mark" href="#top" aria-label={`${profile.short}.dev, back to top`}><span>nico</span>.dev</a>
+      <p class="mast__issue">Portfolio, December 2026</p>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#path">Path</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cover wrap" id="top" aria-labelledby="name">
+      <div class="cover__main">
+        <h1 id="name" class="cover__name"><span class="line">Nicolas</span><span class="line">Andrei</span><span class="line">Cervantes</span></h1>
+        <p class="cover__lede">
+          BSIT student at PUP Manila. I build web products for everyday problems: trading books, designing a bracelet, finding a lost item, playing a color game on-chain.
+        </p>
+        <p class="cover__cta">
+          <a class="btn btn--ink btn--lg" href="#work">See the four projects</a>
+          <a class="btn btn--line btn--lg" href="#contact">Get in touch</a>
+        </p>
+      </div>
+      <figure class="cover__shot panel">
+        <Image src={nobM} alt="Nobelaya, one of the four projects, on a phone: the bookstore home page with its logo, a search box and two buttons." widths={[390, 780]} sizes="(min-width: 1000px) 40vw, 90vw" loading="eager" fetchpriority="high" />
+      </figure>
+    </section>
+
+    <section class="work wrap" id="work" aria-labelledby="work-h">
+      <div class="sect-head">
+        <h2 id="work-h">Four projects</h2>
+        <p>What each one is for, what I did on it, and what it runs on.</p>
+      </div>
+      {projects.map((p) => <Project project={p} />)}
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="wrap about__grid">
+        <div class="sect-head sect-head--light">
+          <h2 id="about-h">About</h2>
+        </div>
+        <div class="about__text" data-reveal>
+          <p class="about__big">I like work with a real person at the other end: a reader looking for a book, a student looking for a lost item, a customer choosing charms.</p>
+          <p>I am a BS Information Technology student at the Polytechnic University of the Philippines in Manila. I start from what that person has to get done, then build the smallest thing that does it properly.</p>
+          <p>On larger builds I work with Claude Code and test what ships on live previews. The four projects span plain JavaScript, Next.js, Supabase and Solidity, and I would rather learn a new stack than force the old one.</p>
+        </div>
+        <div class="skills" data-reveal>
+          <h3>What I have used, and where</h3>
+          {skills.map((g) => (
+            <div class="skills__group">
+              <h4>{g.group}</h4>
+              <ul>
+                {g.items.map(([t, w]) => <li><span>{t}</span><span class="skills__where">{w}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="path wrap" id="path" aria-labelledby="path-h">
+      <div class="sect-head">
+        <h2 id="path-h">Path so far</h2>
+      </div>
+      <ol class="path__list" data-reveal>
+        {journey.map((j) => (
+          <li>
+            <span class="path__label">{j.label}</span>
+            <span class="path__title">{j.title}</span>
+            <span class="path__place">{j.place}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap contact__grid">
+        <div>
+          <h2 id="contact-h">Have a project or a role in mind?</h2>
+          <p>Tell me what it needs to do and who it is for.</p>
+        </div>
+        <ul class="contact__list">
+          {profile.email && <li><a class="contact__link" href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+          <li><a class="contact__link" href={profile.github} target="_blank" rel="noopener">github.com/nico-tin<span class="sr"> (opens in a new tab)</span></a></li>
+          {profile.linkedin && <li><a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <p>{profile.name}</p>
+      <p>Built with Astro. Set in Anton and Archivo.</p>
+    </div>
+  </footer>
+</Base>

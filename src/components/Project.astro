@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/profile';
+import nobD from '../assets/projects/nobelaya-home-d.webp';
+import nobM from '../assets/projects/nobelaya-home-m.webp';
+import saintD from '../assets/projects/saintlinkz-home-d.webp';
+import saintM from '../assets/projects/saintlinkz-build-m.webp';
+import isko from '../assets/projects/iskohanap-logo.webp';
+import dpxD from '../assets/projects/depinoyx-home-d.webp';
+import dpxLogo from '../assets/projects/dpx-logo.webp';
+
+interface Props { project: Project; }
+const { project: p } = Astro.props;
+const sizes = '(min-width: 1000px) 780px, 100vw';
+---
+<article class={`chapter chapter--${p.slug}`} id={p.slug} data-reveal>
+  <header class="chapter__head">
+    <span class="chapter__n" aria-hidden="true">{p.n}</span>
+    <div>
+      <h3 class="chapter__name">{p.name}</h3>
+      <p class="chapter__tag">{p.tagline}</p>
+    </div>
+    <ul class="chapter__links">
+      {p.live && <li><a class="btn btn--ink" href={p.live} target="_blank" rel="noopener">Live site<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
+      {p.repo && <li><a class="btn btn--line" href={p.repo} target="_blank" rel="noopener">Code on GitHub<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
+      {p.repoNote && <li class="chapter__note">{p.repoNote}</li>}
+    </ul>
+  </header>
+
+  <div class="chapter__visual">
+    {p.slug === 'nobelaya' && (<>
+      <figure class="panel panel--wide"><Image src={nobD} alt="Nobelaya home page: a robin on a branch among clay-colored clouds, the Nobelaya logo, a search box and two buttons." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
+      <figure class="panel panel--tall"><Image src={nobM} alt="Nobelaya home page on a phone." widths={[390, 780]} sizes="(min-width: 1000px) 300px, 60vw" loading="lazy" /></figure>
+    </>)}
+    {p.slug === 'saintlinkz' && (<>
+      <figure class="panel panel--wide"><Image src={saintD} alt="SAINTLINKZ home page: three charm catalogues for gold, watch and silver charms beside the headline Craft Your Memories With Us." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
+      <figure class="panel panel--tall"><Image src={saintM} alt="SAINTLINKZ bracelet builder on a phone, showing an empty bracelet with a total of zero pesos." widths={[390, 780]} sizes="(min-width: 1000px) 300px, 60vw" loading="lazy" /></figure>
+    </>)}
+    {p.slug === 'iskohanap' && (
+      <figure class="panel panel--mark"><Image src={isko} alt="IskoBalik logo: a red parcel and a magnifying glass beside the name." widths={[256, 512]} sizes="(min-width: 1000px) 320px, 60vw" loading="lazy" /></figure>
+    )}
+    {p.slug === 'depinoyx' && (<>
+      <figure class="panel panel--wide"><Image src={dpxD} alt="DePinoyX color game prototype page: the headline DePinoy Color Game, powered by Core, on a dark background." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
+      <figure class="panel panel--logo"><Image src={dpxLogo} alt="DPX logo: an orange hexagon holding a blue cube." widths={[139, 278]} sizes="160px" loading="lazy" /></figure>
+    </>)}
+  </div>
+
+  <dl class="chapter__facts">
+    <div><dt>The need</dt><dd>{p.problem}</dd></div>
+    <div><dt>What it does</dt><dd>{p.solution}</dd></div>
+    <div><dt>My part</dt><dd>{p.role}</dd></div>
+    <div><dt>Built with</dt><dd><ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
+  </dl>
+</article>
