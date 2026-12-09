@@ -45,6 +45,44 @@ const ld = {
     <a class="skip" href="#main">Skip to content</a>
     <slot />
     <script>
+      // Live frames load once half in view, so an embedded page cannot pull focus or scroll the portfolio.
+      const frames = document.querySelectorAll<HTMLIFrameElement>('iframe[data-src]');
+      const load = (f: HTMLIFrameElement) => { f.src = f.dataset.src!; };
+      if ('IntersectionObserver' in window) {
+        const fio = new IntersectionObserver((entries) => {
+          for (const en of entries) if (en.isIntersecting) { load(en.target as HTMLIFrameElement); fio.unobserve(en.target); }
+        }, { threshold: 0.5 });
+        frames.forEach((f) => fio.observe(f));
+      } else frames.forEach(load);
+      // Cover: the name's lines widen toward the pointer and relax away from it (variable-width font).
+      const cover = document.querySelector<HTMLElement>('.cover');
+      const lines = document.querySelectorAll<HTMLElement>('.cover__name .line');
+      if (cover && lines.length && matchMedia('(pointer: fine) and (min-width: 700px) and (prefers-reduced-motion: no-preference)').matches) {
+        const MAX = 140, MIN = 116;
+        const cur = [...lines].map(() => MAX), tgt = [...lines].map(() => MAX);
+        let raf = 0;
+        const tick = () => {
+          let moving = false;
+          lines.forEach((l, i) => {
+            cur[i] += (tgt[i] - cur[i]) * 0.12;
+            if (Math.abs(tgt[i] - cur[i]) > 0.05) moving = true;
+            l.style.setProperty('--w', cur[i].toFixed(2) + '%');
+          });
+          raf = moving ? requestAnimationFrame(tick) : 0;
+        };
+        const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+        window.addEventListener('pointermove', (e) => {
+          const r = cover.getBoundingClientRect();
+          if (e.clientY < r.top || e.clientY > r.bottom) return;
+          lines.forEach((l, i) => {
+            const b = l.getBoundingClientRect();
+            const d = Math.min(1, Math.abs(e.clientY - (b.top + b.height / 2)) / 260);
+            tgt[i] = MAX - (MAX - MIN) * d;
+          });
+          kick();
+        }, { passive: true });
+        cover.addEventListener('pointerleave', () => { tgt.fill(MAX); kick(); });
+      }
       const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
         els.forEach((e) => e.classList.add('is-in'));
