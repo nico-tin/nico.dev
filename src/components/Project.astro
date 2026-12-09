@@ -14,9 +14,9 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
 ---
 <article class={`chapter chapter--${p.slug}`} id={p.slug} data-reveal>
   <header class="chapter__head">
-    <p class="chapter__frame"><span>Frame {frame} / {total}</span><span>{p.format}</span></p>
     <h3 class="chapter__name">{p.name}</h3>
     <p class="chapter__tag">{p.tagline}</p>
+    <p class="chapter__frame"><span>Frame {frame} of {total}</span><span>{p.format}</span></p>
     <ul class="chapter__links">
       {p.live && <li><a class="btn btn--pink" href={p.live} target="_blank" rel="noopener">Live site<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
       {p.repo && <li><a class="btn btn--line" href={p.repo} target="_blank" rel="noopener">Code on GitHub<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
