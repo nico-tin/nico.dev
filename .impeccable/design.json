@@ -1,117 +1,130 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T00:00:00Z",
+  "generatedAt": "2026-12-09T00:00:00Z",
   "title": "Design System: nico.dev",
   "extensions": {
     "colorMeta": {
-      "paper": { "role": "neutral", "displayName": "Newsprint", "canonical": "#e8e7df", "tonalRamp": ["#3a3a33", "#55554c", "#75756a", "#96968a", "#b4b4a8", "#cbcbc0", "#dad9cf", "#e8e7df"] },
-      "paper-deep": { "role": "neutral", "displayName": "Newsprint Deep", "canonical": "#dad9cf", "tonalRamp": ["#34342d", "#4f4f46", "#6e6e63", "#8e8e82", "#adada1", "#c2c2b7", "#dad9cf", "#e8e7df"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#15120f", "tonalRamp": ["#15120f", "#2a2520", "#3a352f", "#54504a", "#6f6b64", "#8c8882", "#aaa7a1", "#c8c6c1"] },
-      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#3a352f", "tonalRamp": ["#15120f", "#27221e", "#3a352f", "#4f4a44", "#68635c", "#847f78", "#a29e97", "#c2bfb9"] },
-      "vermilion": { "role": "primary", "displayName": "Vermilion Plate", "canonical": "#f04a2a", "tonalRamp": ["#5c1508", "#8a2210", "#b3240d", "#d63a1e", "#f04a2a", "#f46e52", "#f89a86", "#fbc4b8"] },
-      "vermilion-text": { "role": "primary", "displayName": "Vermilion Ink", "canonical": "#b3240d", "tonalRamp": ["#3d0c04", "#5e1308", "#82190a", "#b3240d", "#cc3a22", "#dd6a56", "#eb9a8b", "#f6cdc5"] },
-      "spot-yellow": { "role": "secondary", "displayName": "Spot Yellow", "canonical": "#f4c20d", "tonalRamp": ["#4d3b02", "#7a5f04", "#a88408", "#d4a60b", "#f4c20d", "#f7d047", "#f9de85", "#fcedc0"] }
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#0b0a0c", "tonalRamp": ["#0b0a0c", "#141217", "#221f26", "#38343b", "#575259", "#7d777e", "#a39ca3", "#d4cfd4"] },
+      "ground-raised": { "role": "neutral", "displayName": "Ground Raised", "canonical": "#141217", "tonalRamp": ["#0b0a0c", "#141217", "#221f26", "#38343b", "#575259", "#7d777e", "#a39ca3", "#d4cfd4"] },
+      "ground-deep": { "role": "neutral", "displayName": "Ground Deep", "canonical": "#060507", "tonalRamp": ["#060507", "#0b0a0c", "#141217", "#221f26", "#38343b", "#575259", "#7d777e", "#a39ca3"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#efeae4", "tonalRamp": ["#1a1816", "#33302d", "#4d4945", "#6b6661", "#8c8782", "#aea9a4", "#cdc8c2", "#efeae4"] },
+      "ink-muted": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#a39ca3", "tonalRamp": ["#1d1b1e", "#363237", "#504b51", "#6b656c", "#857f86", "#a39ca3", "#c2bcc2", "#e2dee2"] },
+      "neon-pink": { "role": "primary", "displayName": "Neon Pink", "canonical": "#ff2e93", "tonalRamp": ["#4a0d2b", "#7a1648", "#b01f6b", "#e02a85", "#ff2e93", "#ff62ae", "#ff93c6", "#ffc5e0"] },
+      "soft-pink": { "role": "secondary", "displayName": "Soft Pink", "canonical": "#ffb3d6", "tonalRamp": ["#4d2a3b", "#7a4560", "#a8607f", "#d27ea3", "#ff9ccb", "#ffb3d6", "#ffd0e6", "#ffe8f2"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(239, 234, 228, 0.22)", "tonalRamp": ["rgba(239,234,228,.05)", "rgba(239,234,228,.1)", "rgba(239,234,228,.16)", "rgba(239,234,228,.22)", "rgba(239,234,228,.35)", "rgba(239,234,228,.5)", "rgba(239,234,228,.7)", "rgba(239,234,228,.9)"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Cover name on three stepped lines, uppercase Anton." },
-      "headline": { "displayName": "Headline", "purpose": "Section titles: Four projects, About, Path so far, contact." },
-      "title": { "displayName": "Title", "purpose": "Chapter names and chapter number." },
-      "body": { "displayName": "Body", "purpose": "Running copy, tabular figures, 62ch max." },
-      "label": { "displayName": "Label", "purpose": "Fact headings, path labels, nav, tags; sentence case." }
+      "display": { "displayName": "Display", "purpose": "Cover name and chapter names; Anybody 800, width 140%, uppercase." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and the contact headline." },
+      "title": { "displayName": "Title", "purpose": "Path-so-far role titles." },
+      "body": { "displayName": "Body", "purpose": "Running text in Hanken Grotesk." },
+      "lede": { "displayName": "Lede", "purpose": "Cover introduction, capped at 36ch." },
+      "label": { "displayName": "Label", "purpose": "JetBrains Mono edge codes and frame numbers." }
     },
     "shadows": [
-      { "name": "focus-halo", "value": "0 0 0 6px #f4c20d", "purpose": "Yellow halo outside the 3px ink focus outline; inverts to ink on dark and vermilion bands." }
+      { "name": "hover-offset", "value": "5px 5px 0 #ffb3d6", "purpose": "Button and contact-link hover. Recorded as a defect the build carries; not for reuse." },
+      { "name": "outline-glow", "value": "0 0 36px rgba(255, 46, 147, 0.5)", "purpose": "Glow on the outlined surname. Recorded as a defect the build carries; not for reuse." }
     ],
     "motion": [
-      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "All transitions and entrances." },
-      { "name": "reveal", "value": ".7s opacity and translateY(24px)", "purpose": "One-time scroll reveal of chapters and bands." },
-      { "name": "strike", "value": ".9s clip-path wipe, 80ms stagger", "purpose": "One-time cover name entrance." },
-      { "name": "lift", "value": ".25s translateY(-2px)", "purpose": "Button and contact link hover." }
+      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Shared easing for prints, rises, hover lifts and reveals." },
+      { "name": "print", "value": "1s", "purpose": "Name lines clip-print on load." },
+      { "name": "reveal", "value": "0.7s", "purpose": "Scroll reveal, 28px rise." },
+      { "name": "hover", "value": "0.25s to 0.6s", "purpose": "Button lift 0.25s, frame image print 0.5 to 0.6s." }
     ],
     "breakpoints": [
-      { "name": "tablet", "value": "1000px" },
-      { "name": "phone", "value": "640px" }
+      { "name": "collapse", "value": "1000px" },
+      { "name": "compact", "value": "640px" }
     ]
   },
   "components": [
     {
-      "name": "Ink Button",
+      "name": "Pink Button",
       "kind": "button",
-      "refersTo": "button-ink",
-      "description": "Primary action on paper.",
-      "html": "<a class=\"ds-btn ds-btn-ink\" href=\"#\">Live site</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 24px; font-weight: 700; text-decoration: none; border: 3px solid var(--ink, #15120f); transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .2s, color .2s; } .ds-btn-ink { background: var(--ink, #15120f); color: var(--paper, #e8e7df); } .ds-btn-ink:hover { background: var(--ink-soft, #3a352f); transform: translateY(-2px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #15120f); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow, #f4c20d); } .ds-btn:active { transform: none; }"
+      "refersTo": "button-pink",
+      "description": "Primary action: neon fill, ground text, lifts on hover.",
+      "html": "<a class=\"ds-btn-pink\" href=\"#\">See the four projects</a>",
+      "css": ".ds-btn-pink { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 24px; font-weight: 800; text-decoration: none; background: var(--pink, #ff2e93); color: var(--bg, #0b0a0c); border: 1px solid var(--pink, #ff2e93); border-radius: 0; transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .2s, border-color .2s; } .ds-btn-pink:hover { transform: translate(-3px, -3px); background: var(--ink, #efeae4); border-color: var(--ink, #efeae4); } .ds-btn-pink:focus-visible { outline: 2px solid #ffb3d6; outline-offset: 4px; } .ds-btn-pink:active { transform: none; }"
     },
     {
       "name": "Line Button",
       "kind": "button",
       "refersTo": "button-line",
-      "description": "Secondary action; fills ink on hover.",
-      "html": "<a class=\"ds-btn ds-btn-line\" href=\"#\">Code on GitHub</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 24px; font-weight: 700; text-decoration: none; border: 3px solid var(--ink, #15120f); transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .2s, color .2s; } .ds-btn-line { background: transparent; color: var(--ink, #15120f); } .ds-btn-line:hover { background: var(--ink, #15120f); color: var(--paper, #e8e7df); transform: translateY(-2px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #15120f); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow, #f4c20d); }"
+      "description": "Secondary action: transparent with ink border, pink border on hover.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Get in touch</a>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 24px; font-weight: 800; text-decoration: none; background: transparent; color: var(--ink, #efeae4); border: 1px solid var(--ink, #efeae4); border-radius: 0; transition: transform .25s cubic-bezier(.16,1,.3,1), color .2s, border-color .2s; } .ds-btn-line:hover { transform: translate(-3px, -3px); border-color: var(--pink, #ff2e93); color: #ffb3d6; } .ds-btn-line:focus-visible { outline: 2px solid #ffb3d6; outline-offset: 4px; } .ds-btn-line:active { transform: none; }"
     },
     {
-      "name": "Masthead Nav",
+      "name": "Nav Link",
       "kind": "nav",
-      "refersTo": "",
-      "description": "Sticky ruled strip: Anton wordmark on a vermilion plate, anchor links with a wiping underline.",
-      "html": "<div class=\"ds-mast\"><span class=\"ds-mark\"><span>nico</span>.dev</span><nav class=\"ds-nav\"><a href=\"#\">Work</a><a href=\"#\">About</a><a href=\"#\">Path</a><a href=\"#\">Contact</a></nav></div>",
-      "css": ".ds-mast { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 0 16px; border-bottom: 3px solid var(--ink, #15120f); background: var(--paper, #e8e7df); } .ds-mark { font-family: var(--display, Anton, sans-serif); font-size: 1.75rem; text-transform: uppercase; line-height: 1; margin-right: auto; } .ds-mark span { background: var(--red, #f04a2a); padding: 0 .12em; } .ds-nav { display: flex; gap: 8px; } .ds-nav a { position: relative; display: block; padding: 8px 12px; font-weight: 600; text-decoration: none; color: var(--ink, #15120f); } .ds-nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 3px; background: var(--ink, #15120f); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #15120f); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow, #f4c20d); }"
-    },
-    {
-      "name": "Chapter Head",
-      "kind": "card",
-      "refersTo": "chapter",
-      "description": "Signature ruled chapter: vermilion number block, Anton name, tagline, facts row.",
-      "html": "<article class=\"ds-chapter\"><header class=\"ds-chapter-head\"><span class=\"ds-chapter-n\">1</span><div><h3 class=\"ds-chapter-name\">Nobelaya</h3><p>A peer-to-peer bookstore.</p></div></header><dl class=\"ds-facts\"><div><dt>The need</dt><dd>Readers want cheaper books.</dd></div><div><dt>My part</dt><dd>Front end and data.</dd></div></dl></article>",
-      "css": ".ds-chapter { border: 3px solid var(--ink, #15120f); background: var(--paper, #e8e7df); } .ds-chapter-head { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 24px; border-bottom: 3px solid var(--ink, #15120f); } .ds-chapter-n { font-family: var(--display, Anton, sans-serif); font-size: 2.25rem; line-height: 1; width: 56px; height: 56px; display: grid; place-items: center; background: var(--red, #f04a2a); border: 3px solid var(--ink, #15120f); } .ds-chapter-name { margin: 0; font-family: var(--display, Anton, sans-serif); font-weight: 400; text-transform: uppercase; font-size: 2.5rem; line-height: 1; } .ds-chapter-head p { margin: 8px 0 0; font-size: 1.125rem; } .ds-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; } .ds-facts > div { padding: 24px; border-right: 1px solid var(--ink, #15120f); } .ds-facts > div:last-child { border-right: 0; } .ds-facts dt { font-weight: 800; margin-bottom: 8px; color: var(--red-text, #b3240d); } .ds-facts dd { margin: 0; }"
+      "refersTo": "nav",
+      "description": "Masthead link with a pink underline that scales in from the left.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">Work</a>",
+      "css": ".ds-nav-link { display: block; position: relative; padding: 8px 12px; font-weight: 600; text-decoration: none; color: var(--ink, #efeae4); } .ds-nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--pink, #ff2e93); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.16,1,.3,1); } .ds-nav-link:hover::after, .ds-nav-link:focus-visible::after { transform: scaleX(1); } .ds-nav-link:focus-visible { outline: 2px solid #ffb3d6; outline-offset: 4px; }"
     },
     {
       "name": "Stack Tag",
       "kind": "chip",
       "refersTo": "stack-tag",
-      "description": "Outlined technology tag.",
-      "html": "<ul class=\"ds-stack\"><li>Astro</li><li>Supabase</li></ul>",
-      "css": ".ds-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-stack li { border: 2px solid var(--ink, #15120f); padding: 2px 8px; font-size: .9375rem; font-weight: 600; line-height: 1.4; }"
+      "description": "Square hairline chip listing a technology.",
+      "html": "<ul class=\"ds-stack\"><li>Next.js</li><li>Supabase</li></ul>",
+      "css": ".ds-stack { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .ds-stack li { border: 1px solid rgba(239,234,228,.22); padding: 1px 12px; font-size: .9375rem; font-weight: 600; color: var(--ink, #efeae4); transition: border-color .2s, color .2s; } .ds-stack li:hover { border-color: var(--pink, #ff2e93); color: #ffb3d6; }"
+    },
+    {
+      "name": "Contact Frame",
+      "kind": "card",
+      "refersTo": "frame-card",
+      "description": "Project frame: mono edge row over a 4:3 image, dim until hovered.",
+      "html": "<a class=\"ds-frame\" href=\"#\"><span class=\"ds-frame__edge\"><span>1</span><span>NOBELAYA</span></span><span class=\"ds-frame__img\"></span></a>",
+      "css": ".ds-frame { display: block; width: 260px; text-decoration: none; border: 1px solid rgba(239,234,228,.22); background: #141217; transition: border-color .25s, transform .4s cubic-bezier(.16,1,.3,1); } .ds-frame__edge { display: flex; justify-content: space-between; padding: 8px 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .75rem; color: #a39ca3; border-bottom: 1px solid rgba(239,234,228,.22); } .ds-frame__img { display: block; aspect-ratio: 4 / 3; background: #ff2e93; opacity: .6; transition: opacity .5s; } .ds-frame:hover, .ds-frame:focus-visible { border-color: #ff2e93; transform: translateY(-6px); } .ds-frame:hover .ds-frame__edge { color: #ffb3d6; } .ds-frame:hover .ds-frame__img { opacity: 1; } .ds-frame:focus-visible { outline: 2px solid #ffb3d6; outline-offset: 4px; }"
     },
     {
       "name": "Contact Link",
       "kind": "custom",
       "refersTo": "contact-link",
-      "description": "Full-width ink block on the vermilion band; inverts on hover.",
-      "html": "<a class=\"ds-contact\" href=\"#\">github.com/nico-tin</a>",
-      "css": ".ds-contact { display: block; padding: 16px 24px; background: var(--ink, #15120f); color: var(--paper, #e8e7df); font-weight: 700; font-size: 1.1875rem; text-decoration: none; border: 3px solid var(--ink, #15120f); transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .2s, color .2s; } .ds-contact:hover { transform: translateY(-2px); background: var(--paper, #e8e7df); color: var(--ink, #15120f); } .ds-contact:focus-visible { outline: 3px solid var(--paper, #e8e7df); outline-offset: 3px; box-shadow: 0 0 0 6px var(--ink, #15120f); }"
+      "description": "Ground bar with ink text and an arrow, placed on the pink plate.",
+      "html": "<div style=\"background:#ff2e93;padding:24px\"><a class=\"ds-contact\" href=\"#\">github.com/nico-tin<svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M8 5h11v11\"/></svg></a></div>",
+      "css": ".ds-contact { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; background: #0b0a0c; color: #efeae4; font-weight: 800; font-size: 1.1875rem; text-decoration: none; border: 1px solid #0b0a0c; transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .2s, color .2s; } .ds-contact:hover { transform: translate(-3px, -3px); background: #efeae4; color: #0b0a0c; } .ds-contact:focus-visible { outline: 2px solid #0b0a0c; outline-offset: 4px; } .ds-arrow { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: square; transition: transform .3s cubic-bezier(.16,1,.3,1); } .ds-contact:hover .ds-arrow { transform: translate(3px, -3px); }"
+    },
+    {
+      "name": "Outlined Name",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "The cover surname: extended display caps stroked in neon pink, no fill.",
+      "html": "<span class=\"ds-outline\">Cervantes</span>",
+      "css": ".ds-outline { font-family: 'Anybody Variable', 'Arial Narrow', sans-serif; font-weight: 800; font-stretch: 140%; text-transform: uppercase; font-size: 3rem; line-height: .88; letter-spacing: -.03em; -webkit-text-fill-color: transparent; -webkit-text-stroke: 2px #ff2e93; }"
     }
   ],
   "narrative": {
-    "northStar": "The Komiks Weekly",
-    "overview": "The site is one issue of a Philippine komiks weekly: a broadsheet where each project is a serialized chapter set in ruled ink panels on newsprint. It is flat, printed and loud in the display face, and quiet everywhere else. Color is rationed like a spot-colour print job: black ink on grey-white paper, one vermilion plate, one yellow used for emphasis.\n\nDensity is moderate and structure is carried by rules, not by surfaces. Every container is a 3px ink-bordered panel with square corners and 12px white-paper gutters between panels. Halftone dots appear only inside the cover plate corner. Imagery is real screenshots and logos set into panels, never decoration.\n\nThe world is recognisable with content removed: panel rules, halftone corner, vermilion plate, condensed Anton capitals.",
+    "northStar": "The Darkroom Contact Sheet",
+    "overview": "The site is a sheet of four frames of real work printed side by side, then each frame enlarged into a chapter. The ground is almost black, the type is off-white, and one neon pink carries every moment of heat. Structure comes from 1px hairlines and square corners, not from surfaces. Screenshots are the content; the interface recedes around them.\n\nDensity is moderate and the edges are held: a single .wrap container (max 1320px plus a fluid 16 to 56px edge) frames every section so left and right margins match. Display type is extended, uppercase and tightly tracked; body type is a quiet grotesk. Color is rationed: pink appears on the one outlined word, the pink plate sections, hover states, rules and mono codes, and on little else.\n\nThe world survives with content removed: black ground, hairline rules, extended capitals, a pink plate. It is a contemporary brutalist editorial that avoids the dark-terminal and glowing-gradient developer portfolio.",
     "keyCharacteristics": [
-      "Newsprint paper ground, black ink, a single vermilion spot plate, yellow used sparingly.",
-      "Anton capitals for every display role; Archivo for everything read.",
-      "3px ink rules and square corners; no radius anywhere.",
-      "Flat at rest: depth comes from ink blocks and rules, not shadow.",
-      "Chapter layouts vary per project inside one panel grammar."
+      "Near-black ground, off-white ink, one neon pink and one soft pink; no gradients, no glass.",
+      "Square corners everywhere; borders are 1px hairlines, 1px ink for chapter rules.",
+      "Extended uppercase display (Anybody at 130 to 140% width) against a plain grotesk body.",
+      "Real screenshots shown as frames; dim, pink-multiplied until hovered or focused.",
+      "Motion is a load entrance plus quiet hover prints; fully still under reduced motion."
     ],
     "rules": [
-      { "name": "The One Plate Rule", "body": "Vermilion is a field or large type, never small body text; small red text uses Vermilion Ink. Yellow appears as one field per page plus accents on ink.", "section": "colors" },
-      { "name": "The Rule Is The Border Rule", "body": "Separation is a 3px ink rule (1px inside fact grids), never a tint change or a shadow.", "section": "colors" },
-      { "name": "The Capitals Stay Condensed Rule", "body": "Only Anton is uppercase. Labels and navigation are sentence-case Archivo, never tracked-out small caps.", "section": "typography" },
-      { "name": "The Flat-On-Paper Rule", "body": "Containers never carry shadows; only motion and rules signal interaction.", "section": "elevation" }
+      { "name": "The One Pink Rule", "body": "Neon pink is the only saturated hue. Soft pink supports it; no third accent exists.", "section": "colors" },
+      { "name": "The Pink Plate Rule", "body": "A full-bleed pink field is reserved for the contact section and the IskoHanap logo plate. Text on a pink field is ground-colored, never ink or pink-soft.", "section": "colors" },
+      { "name": "The Stretch Rule", "body": "Only the display face is uppercase and extended. Body copy is never uppercase and never stretched.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Numerals are tabular (set on body).", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Separation is a 1px rule, never a fill or a blur.", "section": "elevation" }
     ],
     "dos": [
-      "Do use Anton uppercase at weight 400 for display and name roles only.",
-      "Do separate content with 3px ink rules and 12px gutters.",
-      "Do keep vermilion to fields and large type; use #b3240d for small red text.",
-      "Do vary a chapter's panel composition while keeping the ruled panel grammar.",
-      "Do keep entrance motion to the one-time cover strike and scroll reveals, ease cubic-bezier(.16, 1, .3, 1), with reduced-motion respected."
+      "Do keep every section inside .wrap so left and right edges are equal.",
+      "Do use ground-colored text on pink fills and pink or soft-pink on the dark ground only.",
+      "Do keep corners square and separation to 1px hairlines.",
+      "Do set display type in Anybody 800, uppercase, extended, with negative tracking.",
+      "Do show real screenshots in frames; keep them dim and pink-tinted until engaged.",
+      "Do space everything from the 4px scale tokens."
     ],
     "donts": [
-      "Don't round corners.",
-      "Don't put drop shadows on containers or cards.",
-      "Don't use halftone anywhere but inside the cover plate and panel corners.",
-      "Don't use dark terminal styling or a cream editorial serif look; this world is newsprint and ink.",
-      "Don't set small text in #f04a2a."
+      "Don't add gradients, glass, rounded cards or generic icon tiles.",
+      "Don't add a second accent hue.",
+      "Don't write body copy in the display face or uppercase.",
+      "Don't reach for the dark-terminal or glowing-gradient developer look.",
+      "Not canonized (defects the build carries): the neon text-shadow glow on the outlined word, the hard offset box-shadows on button and contact-link hover, and the pink uppercase mono lines above chapter names, skills and path rows that behave like eyebrows. Future surfaces should not copy them."
     ]
   }
 }
