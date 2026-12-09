@@ -32,6 +32,14 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
           <button type="button" class="browser__full" aria-pressed="false" data-full><span data-full-label>Full view</span><span class="sr"> of {p.name}</span></button>
           <a class="browser__open" href={p.live} target="_blank" rel="noopener">Open in new tab<span class="sr"> ({p.name})</span></a>
         </div>
+        {p.demo && (
+          <div class="browser__demo">
+            <span class="browser__demo-title">Demo account</span>
+            <span class="browser__cred"><span class="browser__k">Email</span><code>{p.demo.email}</code><button type="button" data-copy={p.demo.email}>Copy<span class="sr"> email</span></button></span>
+            <span class="browser__cred"><span class="browser__k">Password</span><code>{p.demo.password}</code><button type="button" data-copy={p.demo.password}>Copy<span class="sr"> password</span></button></span>
+            <span class="browser__demo-live" role="status" aria-live="polite"></span>
+          </div>
+        )}
         <div class="browser__body" data-loading="Loading the live site">
           <iframe data-src={p.live} title={`${p.name}, the live site. Interactive.`} referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
         </div>

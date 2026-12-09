@@ -129,6 +129,16 @@ ul, ol { padding: 0; list-style: none; }
 .browser__url { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .browser__hint { color: var(--pink); font-weight: 800; margin-left: auto; white-space: nowrap; }
 .browser__open { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; padding-block: var(--s2); }
+.browser { grid-template-rows: auto auto 1fr; }
+.browser:not(:has(.browser__demo)) { grid-template-rows: auto 1fr; }
+.browser__demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); padding: var(--s3) var(--s4); background: var(--pink); color: var(--bg); font-size: .9375rem; }
+.browser__demo-title { font-weight: 800; }
+.browser__cred { display: inline-flex; align-items: center; gap: var(--s2); }
+.browser__k { font-weight: 600; }
+.browser__demo code { font-family: inherit; font-weight: 800; background: var(--bg); color: var(--ink); padding: 2px var(--s3); user-select: all; }
+.browser__demo button { font: inherit; font-weight: 800; background: transparent; color: var(--bg); border: 1px solid var(--bg); padding: 2px var(--s3); min-height: 32px; cursor: pointer; }
+.browser__demo button:hover { background: var(--bg); color: var(--pink); }
+.browser__demo-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .browser__full { font: inherit; font-weight: 800; color: var(--bg); background: var(--pink); border: 0; padding: var(--s2) var(--s4); min-height: 36px; cursor: pointer; white-space: nowrap; transition: background-color .2s; }
 .browser__full:hover { background: var(--pink-soft); }
 .browser.is-full { position: fixed; inset: 0; z-index: 50; border: 0; background: var(--bg); }

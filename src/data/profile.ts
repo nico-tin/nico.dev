@@ -22,6 +22,7 @@ export type Project = {
   live?: string;
   repo?: string;
   repoNote?: string;
+  demo?: { email: string; password: string };
 };
 
 export const projects: Project[] = [
@@ -66,7 +67,8 @@ export const projects: Project[] = [
     role: 'I own the repository and built it with Claude Code, in December 2026.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase (PostgreSQL, Auth, Storage, Row Level Security)', 'Vercel'],
     live: 'https://isko-hanap.vercel.app',
-    repoNote: 'Repository is private. The live site requires an account.',
+    repoNote: 'Repository is private. Use the demo account in the frame to look around.',
+    demo: { email: 'johndoe@gmail.com', password: '12345678' },
   },
   {
     slug: 'depinoyx',
