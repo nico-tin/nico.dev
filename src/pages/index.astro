@@ -3,13 +3,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Project from '../components/Project.astro';
 import { profile, projects, skills, journey } from '../data/profile';
-import nobM from '../assets/projects/nobelaya-home-m.webp';
+import nobD from '../assets/projects/nobelaya-home-d.webp';
+import saintD from '../assets/projects/saintlinkz-home-d.webp';
+import isko from '../assets/projects/iskohanap-logo.webp';
+import dpxD from '../assets/projects/depinoyx-home-d.webp';
+
+const thumbs = [nobD, saintD, isko, dpxD];
 ---
 <Base>
   <header class="mast">
     <div class="wrap mast__row">
       <a class="mark" href="#top" aria-label={`${profile.short}.dev, back to top`}><span>nico</span>.dev</a>
-      <p class="mast__issue">Vol. 1, No. 1 · December 2026 · Four projects inside</p>
+      <p class="mast__issue">BSIT · PUP Manila</p>
       <nav aria-label="Main">
         <ul class="nav">
           <li><a href="#work">Work</a></li>
@@ -23,19 +28,40 @@ import nobM from '../assets/projects/nobelaya-home-m.webp';
 
   <main id="main">
     <section class="cover wrap" id="top" aria-labelledby="name">
-      <div class="cover__main">
-        <h1 id="name" class="cover__name"><span class="line">Nicolas</span><span class="line">Andrei</span><span class="line">Cervantes</span></h1>
+      <h1 id="name" class="cover__name">
+        <span class="line"><span>Nicolas</span></span>
+        <span class="line line--2"><span>Andrei</span></span>
+        <span class="line line--3"><span class="outline">Cervantes</span></span>
+      </h1>
+      <div class="cover__side">
         <p class="cover__lede">
           BSIT student at PUP Manila. I build web products for everyday problems: trading books, designing a bracelet, finding a lost item, playing a color game on-chain.
         </p>
         <p class="cover__cta">
-          <a class="btn btn--ink btn--lg" href="#work">See the four projects</a>
+          <a class="btn btn--pink btn--lg" href="#work">See the four projects</a>
           <a class="btn btn--line btn--lg" href="#contact">Get in touch</a>
         </p>
       </div>
-      <figure class="cover__shot panel">
-        <Image src={nobM} alt="Nobelaya, one of the four projects, on a phone: the bookstore home page with its logo, a search box and two buttons." widths={[390, 780]} sizes="(min-width: 1000px) 40vw, 90vw" loading="eager" fetchpriority="high" />
-      </figure>
+      <ol class="strip" aria-label="The four projects">
+        {projects.map((p, i) => (
+          <li class={`frame frame--${p.slug}`}>
+            <a href={`#${p.slug}`}>
+              <span class="frame__edge"><span>{i + 1}</span><span>{p.name}</span></span>
+              <span class="frame__img">
+                <Image src={thumbs[i]} alt="" widths={[300, 600]} sizes="(min-width: 1000px) 25vw, 50vw" loading={i < 2 ? 'eager' : 'lazy'} />
+              </span>
+            </a>
+            {i === 0 && (
+              <>
+                <svg class="pencil" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path pathLength="1" d="M38 22 C 70 4, 150 2, 184 24 C 202 44, 196 88, 168 104 C 130 120, 56 118, 24 98 C 2 80, 6 40, 44 20 C 70 8, 110 6, 140 12" />
+                </svg>
+                <span class="pencil__note" aria-hidden="true">start here</span>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
     </section>
 
     <section class="work wrap" id="work" aria-labelledby="work-h">
@@ -43,7 +69,7 @@ import nobM from '../assets/projects/nobelaya-home-m.webp';
         <h2 id="work-h">Four projects</h2>
         <p>What each one is for, what I did on it, and what it runs on.</p>
       </div>
-      {projects.map((p) => <Project project={p} />)}
+      {projects.map((p, i) => <Project project={p} frame={i + 1} total={projects.length} />)}
     </section>
 
     <section class="about" id="about" aria-labelledby="about-h">
@@ -92,9 +118,9 @@ import nobM from '../assets/projects/nobelaya-home-m.webp';
           <p>Tell me what it needs to do and who it is for.</p>
         </div>
         <ul class="contact__list">
-          {profile.email && <li><a class="contact__link" href={`mailto:${profile.email}`}>{profile.email}</a></li>}
-          <li><a class="contact__link" href={profile.github} target="_blank" rel="noopener">github.com/nico-tin<span class="sr"> (opens in a new tab)</span></a></li>
-          {profile.linkedin && <li><a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>}
+          {profile.email && <li><a class="contact__link" href={`mailto:${profile.email}`}>{profile.email}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>}
+          <li><a class="contact__link" href={profile.github} target="_blank" rel="noopener">github.com/nico-tin<span class="sr"> (opens in a new tab)</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>
+          {profile.linkedin && <li><a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>}
         </ul>
       </div>
     </section>
@@ -103,7 +129,7 @@ import nobM from '../assets/projects/nobelaya-home-m.webp';
   <footer class="foot">
     <div class="wrap foot__row">
       <p>{profile.name}</p>
-      <p>Built with Astro. Set in Anton and Archivo.</p>
+      <p>Built with Astro. Set in Anybody and Hanken Grotesk.</p>
     </div>
   </footer>
 </Base>

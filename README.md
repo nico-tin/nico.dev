@@ -22,4 +22,4 @@ Project screenshots are in `src/assets/projects/` (captured from the live sites 
 
 ## Design
 
-See `PRODUCT.md` and `DESIGN.md`. The visual world is a Philippine komiks weekly: newsprint, ink, one vermilion plate, Anton and Archivo.
+See `PRODUCT.md` and `DESIGN.md`. The visual world is a darkroom contact sheet: an almost-black ground, off-white type, one neon pink (#FF2E93) with soft pink highlights, Anybody and Hanken Grotesk, and film-edge codes in JetBrains Mono.

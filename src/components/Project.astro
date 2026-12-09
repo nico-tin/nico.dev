@@ -8,19 +8,17 @@ import saintM from '../assets/projects/saintlinkz-build-m.webp';
 import isko from '../assets/projects/iskohanap-logo.webp';
 import dpxD from '../assets/projects/depinoyx-home-d.webp';
 
-interface Props { project: Project; }
-const { project: p } = Astro.props;
+interface Props { project: Project; frame: number; total: number; }
+const { project: p, frame, total } = Astro.props;
 const sizes = '(min-width: 1000px) 780px, 100vw';
 ---
 <article class={`chapter chapter--${p.slug}`} id={p.slug} data-reveal>
   <header class="chapter__head">
-    <div>
-      <p class="chapter__format">{p.format}</p>
-      <h3 class="chapter__name">{p.name}</h3>
-      <p class="chapter__tag">{p.tagline}</p>
-    </div>
+    <p class="chapter__frame"><span>Frame {frame} / {total}</span><span>{p.format}</span></p>
+    <h3 class="chapter__name">{p.name}</h3>
+    <p class="chapter__tag">{p.tagline}</p>
     <ul class="chapter__links">
-      {p.live && <li><a class="btn btn--ink" href={p.live} target="_blank" rel="noopener">Live site<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
+      {p.live && <li><a class="btn btn--pink" href={p.live} target="_blank" rel="noopener">Live site<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
       {p.repo && <li><a class="btn btn--line" href={p.repo} target="_blank" rel="noopener">Code on GitHub<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
       {p.repoNote && <li class="chapter__note">{p.repoNote}</li>}
     </ul>
@@ -40,9 +38,9 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
     {p.slug === 'iskohanap' && (
       <figure class="panel panel--mark"><Image src={isko} alt="IskoBalik logo: a red parcel and a magnifying glass beside the name." widths={[256, 512]} sizes="(min-width: 1000px) 320px, 60vw" loading="lazy" /></figure>
     )}
-    {p.slug === 'depinoyx' && (<>
+    {p.slug === 'depinoyx' && (
       <figure class="panel panel--wide"><Image src={dpxD} alt="DePinoyX color game prototype page: the headline DePinoy Color Game, powered by Core, on a dark background." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
-    </>)}
+    )}
   </div>
 
   <dl class="chapter__facts">
