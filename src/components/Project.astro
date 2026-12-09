@@ -1,13 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import type { Project } from '../data/profile';
-import nobD from '../assets/projects/nobelaya-home-d.webp';
-import nobM from '../assets/projects/nobelaya-home-m.webp';
 import dpxD from '../assets/projects/depinoyx-home-d.webp';
 
 interface Props { project: Project; frame: number; total: number; }
 const { project: p, frame, total } = Astro.props;
-const embed = p.slug === 'saintlinkz' || p.slug === 'iskohanap';
+const embed = p.slug === 'nobelaya' || p.slug === 'saintlinkz' || p.slug === 'iskohanap';
 const host = p.live ? new URL(p.live).host + (new URL(p.live).pathname.replace(/\/$/, '')) : '';
 const sizes = '(min-width: 1000px) 780px, 100vw';
 ---
@@ -38,10 +36,6 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
         </div>
       </div>
     )}
-    {p.slug === 'nobelaya' && (<>
-      <figure class="panel panel--wide"><Image src={nobD} alt="Nobelaya home page: a robin on a branch among clay-colored clouds, the Nobelaya logo, a search box and two buttons." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
-      <figure class="panel panel--tall"><Image src={nobM} alt="Nobelaya home page on a phone." widths={[390, 780]} sizes="(min-width: 1000px) 300px, 60vw" loading="lazy" /></figure>
-    </>)}
     {p.slug === 'depinoyx' && (
       <figure class="panel panel--wide"><Image src={dpxD} alt="DePinoyX color game prototype page: the headline DePinoy Color Game, powered by Core, on a dark background." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
     )}

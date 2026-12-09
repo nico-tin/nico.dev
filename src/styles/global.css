@@ -137,7 +137,7 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 560px) { .browser__hint { display: none; } .browser__open { margin-left: auto; } }
 
 /* Nobelaya: wide + phone, facts as a ledger below */
-.chapter--nobelaya .chapter__visual { grid-template-columns: 8fr 3fr; }
+.chapter--nobelaya .chapter__visual { grid-template-columns: 1fr; }
 .chapter__visual .panel--tall { position: relative; }
 .chapter__visual .panel--tall img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; }
 
