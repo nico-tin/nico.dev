@@ -6,7 +6,7 @@ export const profile = {
   school: 'Polytechnic University of the Philippines, Manila',
   github: 'https://github.com/nico-tin',
   // Not supplied yet. The contact section shows these only when they are set.
-  email: '',
+  email: 'nicolasandreiccervantes@gmail.com',
   linkedin: '',
 };
 
