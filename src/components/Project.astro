@@ -29,6 +29,7 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
         <div class="browser__bar">
           <span class="browser__url">{host}</span>
           <span class="browser__hint">Live, try it</span>
+          <button type="button" class="browser__full" aria-pressed="false" data-full><span data-full-label>Full view</span><span class="sr"> of {p.name}</span></button>
           <a class="browser__open" href={p.live} target="_blank" rel="noopener">Open in new tab<span class="sr"> ({p.name})</span></a>
         </div>
         <div class="browser__body" data-loading="Loading the live site">
