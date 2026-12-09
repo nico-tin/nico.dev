@@ -121,6 +121,19 @@ ul, ol { padding: 0; list-style: none; }
 .stack li { border: 1px solid var(--rule); padding: 1px var(--s3); font-size: .9375rem; font-weight: 600; transition: border-color .2s, color .2s; }
 .stack li:hover { border-color: var(--pink); color: var(--pink-soft); }
 
+/* live embeds */
+.browser { border: 1px solid var(--rule); background: var(--bg-2); display: grid; grid-template-rows: auto 1fr; min-width: 0; transition: border-color .25s; }
+.browser:hover, .browser:focus-within { border-color: var(--pink); }
+.browser__bar { display: flex; align-items: center; gap: var(--s4); padding: var(--s2) var(--s4); border-bottom: 1px solid var(--rule); font-size: .9375rem; min-height: 44px; }
+.browser__url { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.browser__hint { color: var(--pink); font-weight: 800; margin-left: auto; white-space: nowrap; }
+.browser__open { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; padding-block: var(--s2); }
+.browser__open:hover { color: var(--pink-soft); }
+.browser__body { position: relative; height: clamp(460px, 70vh, 640px); background: #fff; }
+.browser__body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.chapter--iskohanap .browser { width: 100%; }
+@media (max-width: 560px) { .browser__hint { display: none; } .browser__open { margin-left: auto; } }
+
 /* Nobelaya: wide + phone, facts as a ledger below */
 .chapter--nobelaya .chapter__visual { grid-template-columns: 8fr 3fr; }
 .chapter__visual .panel--tall { position: relative; }
@@ -131,13 +144,13 @@ ul, ol { padding: 0; list-style: none; }
 .chapter--saintlinkz .chapter__head { grid-area: head; }
 .chapter--saintlinkz .chapter__facts { grid-area: facts; grid-template-columns: 1fr; margin-top: 0; }
 .chapter--saintlinkz .chapter__facts > div { grid-template-columns: 1fr; gap: var(--s2); }
-.chapter--saintlinkz .chapter__visual { grid-area: visual; grid-template-columns: 3fr 8fr; }
+.chapter--saintlinkz .chapter__visual { grid-area: visual; grid-template-columns: 1fr; }
 .chapter--saintlinkz .panel--tall { order: -1; }
 
 /* IskoHanap: neon plate beside the facts */
 .chapter--iskohanap { display: grid; grid-template-columns: 4fr 8fr; column-gap: var(--s6); grid-template-areas: "head head" "visual facts"; }
 .chapter--iskohanap .chapter__head { grid-area: head; }
-.chapter--iskohanap .chapter__visual { grid-area: visual; background: var(--pink); padding: var(--s6); place-items: center; }
+.chapter--iskohanap .chapter__visual { grid-area: visual; }
 .chapter--iskohanap .panel--mark { width: min(260px, 100%); aspect-ratio: 1; background: var(--ink); border: 0; display: grid; place-items: center; padding: var(--s4); }
 .chapter--iskohanap .panel--mark:hover img { transform: none; }
 .chapter--iskohanap .chapter__facts { grid-area: facts; grid-template-columns: 1fr; margin-top: 0; }
