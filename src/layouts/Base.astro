@@ -98,6 +98,27 @@ const ld = {
           setTimeout(() => { label.textContent = old; }, 1500);
         });
       });
+      // Live frames render the site at a full desktop width and scale it down to fit, so the whole layout shows.
+      const DESIGN_W = 1280;
+      const fitFrame = (body: HTMLElement) => {
+        const f = body.querySelector<HTMLIFrameElement>('iframe');
+        if (!f) return;
+        const w = body.clientWidth, h = body.clientHeight;
+        const full = !!body.closest('.is-full');
+        if (full || w < 700 || w >= DESIGN_W) {
+          ['width', 'height', 'transform', 'transformOrigin'].forEach((k) => ((f.style as any)[k] = ''));
+          return;
+        }
+        const s = w / DESIGN_W;
+        f.style.width = DESIGN_W + 'px';
+        f.style.height = h / s + 'px';
+        f.style.transformOrigin = '0 0';
+        f.style.transform = `scale(${s})`;
+      };
+      document.querySelectorAll<HTMLElement>('.browser__body').forEach((body) => {
+        fitFrame(body);
+        if ('ResizeObserver' in window) new ResizeObserver(() => fitFrame(body)).observe(body);
+      });
       // Cover: the name's lines widen toward the pointer and relax away from it (variable-width font).
       const cover = document.querySelector<HTMLElement>('.cover');
       const lines = document.querySelectorAll<HTMLElement>('.cover__name .line');
