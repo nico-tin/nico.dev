@@ -372,7 +372,7 @@ body.has-full { overflow: hidden; }
   .cover__side { display: contents; }
   .cover__lede { grid-column: 1 / 8; grid-row: 1; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.3; max-width: 38ch; font-weight: 500; }
   .cover__cta { grid-column: 10 / -1; grid-row: 1; align-self: start; }
-  .cover__name { grid-row: 2; align-self: end; font-size: clamp(2.75rem, min(10.4vw, 14svh), 11rem); margin-top: var(--s5); }
+  .cover__name { grid-row: 2; align-self: end; font-size: clamp(2.75rem, min(10.4vw, 12.5svh), 11rem); margin-top: var(--s5); }
   .strip { grid-row: 3; margin-top: var(--s5); }
   .frame__img { aspect-ratio: 16 / 7; }
 }
@@ -382,3 +382,10 @@ body.has-full { overflow: hidden; }
   .nav { counter-reset: nav; }
   .nav a::before { counter-increment: nav; content: counter(nav, decimal-leading-zero); color: var(--pink); font-size: .75rem; font-weight: 800; margin-right: 6px; vertical-align: .35em; }
 }
+
+.cover__lede { font-weight: 800; }
+.cover__sub { text-transform: none; letter-spacing: 0; font-stretch: 100%; line-height: 1.5; display: block; margin-top: var(--s4); font-family: var(--body); font-weight: 400; font-size: 1.0625rem; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+@media (min-width: 1100px) and (min-height: 640px) {
+  .cover__lede { font-family: var(--display); font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.02; font-size: clamp(1.75rem, 3vw, 2.75rem); max-width: 18ch; }
+}
+@media (max-width: 1099px) { .cover__lede { font-size: clamp(1.375rem, 5vw, 1.75rem); line-height: 1.25; } }
