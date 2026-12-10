@@ -8,7 +8,7 @@ import { profile } from '../data/profile';
 interface Props { title?: string; description?: string; }
 const {
   title = `${profile.name} | IT student and web developer`,
-  description = 'I build websites people actually use. BSIT student at PUP Manila: a peer-to-peer bookstore, a charm-bracelet shop, a campus lost-and-found and a Web3 color game.',
+  description = 'BSIT student at PUP Manila who builds practical web products: a peer-to-peer bookstore, a charm-bracelet shop, a campus lost-and-found and a Web3 color game.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL('og.png', Astro.site.href.endsWith('/') ? Astro.site : Astro.site + '/').href;
