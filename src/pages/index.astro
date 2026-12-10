@@ -29,7 +29,7 @@ const thumbs = [nobD, saintD, isko, dpxD];
   <main id="main">
     <section class="cover wrap" id="top" aria-labelledby="name">
       <h1 id="name" class="cover__name">
-        <span class="line"><span>Nicolas</span></span>
+        <span class="line line--1"><span>Nicolas</span></span>
         <span class="line line--2"><span>Andrei</span></span>
         <span class="line line--3"><span class="outline">Cervantes</span></span>
       </h1>
@@ -39,26 +39,27 @@ const thumbs = [nobD, saintD, isko, dpxD];
           <a class="btn btn--line btn--lg" href="#contact">Get in touch</a>
         </p>
       </div>
-      <ol class="strip" aria-label="The four projects">
-        {projects.map((p, i) => (
-          <li class={`frame frame--${p.slug}`}>
-            <a href={`#${p.slug}`}>
-              <span class="frame__edge"><span>{i + 1}</span><span>{p.name}</span></span>
-              <span class="frame__img">
-                <Image src={thumbs[i]} alt="" widths={[300, 600]} sizes="(min-width: 1000px) 25vw, 50vw" loading={i < 2 ? 'eager' : 'lazy'} />
-              </span>
-            </a>
-            {i === 0 && (
-              <>
-                <svg class="pencil" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path pathLength="1" d="M38 22 C 70 4, 150 2, 184 24 C 202 44, 196 88, 168 104 C 130 120, 56 118, 24 98 C 2 80, 6 40, 44 20 C 70 8, 110 6, 140 12" />
-                </svg>
-                <span class="pencil__note" aria-hidden="true">start here</span>
-              </>
-            )}
-          </li>
-        ))}
-      </ol>
+      <div class="deck" data-deck>
+        <div class="deck__tabs" role="tablist" aria-label="My four projects, running live">
+          {projects.map((p, i) => (
+            <button type="button" role="tab" class="deck__tab" id={`tab-${p.slug}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls="deck-view" tabindex={i === 0 ? 0 : -1} data-slug={p.slug} data-live={p.live ?? ''}>{p.name}</button>
+          ))}
+        </div>
+        <div class="deck__bar">
+          <span class="deck__url" data-deck-url>{projects[0].live ? new URL(projects[0].live).host : ''}</span>
+          <a class="deck__more" href="#nobelaya" data-deck-more>About this project</a>
+          <a class="deck__open" href={projects[0].live} target="_blank" rel="noopener" data-deck-open>Open in new tab<span class="sr"> (opens in a new tab)</span></a>
+        </div>
+        <div class="deck__view" id="deck-view" role="tabpanel" aria-labelledby="tab-nobelaya" data-deck-view>
+          {projects.map((p, i) => (
+            <figure class="deck__poster" data-poster={p.slug} hidden={i !== 0}>
+              <Image src={thumbs[i]} alt="" widths={[640, 1200, 1600]} sizes="(min-width: 1000px) 1320px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+              {!p.live && <figcaption>No live deployment. This is the prototype page kept in the repository.</figcaption>}
+            </figure>
+          ))}
+          <iframe class="deck__frame" title="The selected project, live and usable" data-deck-frame referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+        </div>
+      </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
