@@ -98,20 +98,22 @@ const ld = {
           setTimeout(() => { label.textContent = old; }, 1500);
         });
       });
-      // Live frames render the site at a full desktop width and scale it down to fit, so the whole layout shows.
-      const DESIGN_W = 1280;
+      // Live frames render the site as a whole 1440 x 900 desktop screen, scaled down to fit the frame.
+      const DESIGN_W = 1440, DESIGN_H = 900;
       const fitFrame = (body: HTMLElement) => {
         const f = body.querySelector<HTMLIFrameElement>('iframe');
         if (!f) return;
-        const w = body.clientWidth, h = body.clientHeight;
+        const w = body.clientWidth;
         const full = !!body.closest('.is-full');
         if (full || w < 700 || w >= DESIGN_W) {
           ['width', 'height', 'transform', 'transformOrigin'].forEach((k) => ((f.style as any)[k] = ''));
+          body.style.aspectRatio = ''; body.style.height = ''; body.style.minHeight = '';
           return;
         }
         const s = w / DESIGN_W;
+        body.style.aspectRatio = `${DESIGN_W} / ${DESIGN_H}`; body.style.height = 'auto'; body.style.minHeight = '0';
         f.style.width = DESIGN_W + 'px';
-        f.style.height = h / s + 'px';
+        f.style.height = DESIGN_H + 'px';
         f.style.transformOrigin = '0 0';
         f.style.transform = `scale(${s})`;
       };

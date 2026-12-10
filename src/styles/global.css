@@ -360,3 +360,8 @@ body.has-full { overflow: hidden; }
   .chapter__frame span:first-child { display: none; }
   .chapter__tag br { display: none; }
 }
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  .chapter__visual { align-items: center; }
+  .browser { height: auto; }
+}
