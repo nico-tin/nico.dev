@@ -7,6 +7,7 @@ import nobD from '../assets/projects/nobelaya-home-d.webp';
 import saintD from '../assets/projects/saintlinkz-home-d.webp';
 import isko from '../assets/projects/iskohanap-logo.webp';
 import dpxD from '../assets/projects/depinoyx-home-d.webp';
+import wings from '../assets/brand/nico-wings.jpg';
 
 const thumbs = [nobD, saintD, isko, dpxD];
 ---
@@ -28,6 +29,7 @@ const thumbs = [nobD, saintD, isko, dpxD];
 
   <main id="main">
     <section class="cover wrap" id="top" aria-labelledby="name">
+      <Image class="cover__brand" src={wings} alt="" widths={[360, 720]} sizes="(min-width: 1100px) 300px, 60vw" loading="eager" />
       <h1 id="name" class="cover__name">
         <span class="line line--1"><span>Nicolas</span></span>
         <span class="line line--2"><span>Andrei</span></span>
@@ -131,6 +133,7 @@ const thumbs = [nobD, saintD, isko, dpxD];
   </main>
 
   <footer class="foot">
+    <div class="wrap foot__brand"><Image src={wings} alt="nico, the personal mark of Nicolas Andrei Cervantes" widths={[640, 1280, 2000]} sizes="(min-width: 1000px) 900px, 100vw" loading="lazy" /></div>
     <div class="wrap foot__row">
       <p>{profile.name}</p>
       <p>Built with Astro. Set in Anybody and Hanken Grotesk.</p>
