@@ -111,7 +111,7 @@ export const skills = [
 
 export const journey = [
   { label: 'Studying', title: 'BS Information Technology', place: 'Polytechnic University of the Philippines, Manila', note: 'Where the three projects started: each one was a way to apply what the courses teach to a real need.' },
-  { label: 'Work immersion', title: 'IT Helpdesk Support Trainee', place: 'Imus Institute', note: 'Work immersion in IT helpdesk support.' },
+  { label: 'Work immersion', title: 'IT Helpdesk Support Trainee', place: 'Imus Institute' },
   { label: 'Hackathon, 2025', title: 'Core Global Gaming Hackathon', place: 'Team DePinoyX: ERC-20 token and ColorGame contracts', note: 'Wrote Solidity contracts with Hardhat and OpenZeppelin as part of a team.' },
   { label: 'Hackathon, 2025', title: 'Pantropi-code 2025', place: 'PUP The Programmers’ Guild' },
 ];
