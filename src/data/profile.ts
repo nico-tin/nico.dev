@@ -52,7 +52,7 @@ export const projects: Project[] = [
       'A bracelet builder over the full charm catalogue with live totals and stock counts. It generates a bracelet code the customer sends with the order form, and restores a design from a code. Also a size chart, care guide, order steps, FAQ and shop policies.',
     role: 'I wrote the site: 31 commits, February to March 2026.',
     stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
-    live: 'https://nico-tin.github.io/SAINTLINKZ/',
+    live: 'https://saintlinkz.pages.dev/',
     repo: 'https://github.com/nico-tin/SAINTLINKZ',
   },
   {
