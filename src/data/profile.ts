@@ -72,21 +72,6 @@ export const projects: Project[] = [
     repoNote: 'Repository is private. Use the demo account in the frame to look around.',
     demo: { email: 'johndoe@gmail.com', password: '12345678' },
   },
-  {
-    slug: 'depinoyx',
-    format: 'Hackathon team, 2025',
-    name: 'DePinoyX',
-    tagline: 'The Filipino color game, rebuilt on-chain for a gaming hackathon.',
-    problem:
-      'The classic Filipino color game, moved onto a blockchain so bets, payouts and transactions are on-chain.',
-    solution:
-      'Players bet DPX tokens on colors. A token contract and a color-game contract handle the bets, and a web front end connects to a wallet. This was a team entry to the Core Global Gaming Hackathon.',
-    role:
-      'Team project in Ayen Mejorada’s repository, not mine. My commits there are the DPX ERC-20 token contract with its deploy script, and the first ColorGame smart contract (February to March 2025).',
-    stack: ['Solidity', 'Hardhat', 'OpenZeppelin ERC-20', 'JavaScript'],
-    repo: 'https://github.com/AyenMejorada/DePinoyX',
-    repoNote: 'No live deployment. The image is the static prototype page kept in the repository.',
-  },
 ];
 
 export const skills = [
@@ -94,7 +79,7 @@ export const skills = [
     ['HTML, CSS, JavaScript', 'Nobelaya, SAINTLINKZ'],
     ['TypeScript', 'IskoHanap'],
     ['SQL', 'Nobelaya, IskoHanap'],
-    ['Solidity', 'DePinoyX'],
+    ['Solidity', 'Core Global Gaming Hackathon'],
   ]},
   { group: 'Frontend', items: [
     ['Next.js and React', 'IskoHanap'],
@@ -106,10 +91,10 @@ export const skills = [
     ['Cloudflare Pages Functions, Workers KV and Turnstile', 'SAINTLINKZ'],
   ]},
   { group: 'Smart contracts', items: [
-    ['Hardhat and OpenZeppelin ERC-20', 'DePinoyX'],
+    ['Hardhat and OpenZeppelin ERC-20', 'Core Global Gaming Hackathon'],
   ]},
   { group: 'Tools and platforms', items: [
-    ['Git and GitHub', 'all four'],
+    ['Git and GitHub', 'all three'],
     ['Vercel', 'Nobelaya, IskoHanap'],
     ['Cloudflare Pages', 'SAINTLINKZ'],
     ['Claude Code', 'Nobelaya, IskoHanap, SAINTLINKZ'],

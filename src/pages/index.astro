@@ -6,10 +6,9 @@ import { profile, projects, skills, journey } from '../data/profile';
 import nobD from '../assets/projects/nobelaya-home-d.webp';
 import saintD from '../assets/projects/saintlinkz-home-d.webp';
 import isko from '../assets/projects/iskohanap-logo.webp';
-import dpxD from '../assets/projects/depinoyx-home-d.webp';
 import wings from '../assets/brand/nico-wings.jpg';
 
-const bySlug = { saintlinkz: saintD, nobelaya: nobD, iskohanap: isko, depinoyx: dpxD } as const;
+const bySlug = { saintlinkz: saintD, nobelaya: nobD, iskohanap: isko } as const;
 const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
 ---
 <Base>
@@ -38,12 +37,12 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
       </h1>
       <div class="cover__side">
         <p class="cover__cta">
-          <a class="btn btn--pink btn--lg" href="#work">See the four projects</a>
+          <a class="btn btn--pink btn--lg" href="#work">See the three projects</a>
           <a class="btn btn--line btn--lg" href="#contact">Get in touch</a>
         </p>
       </div>
       <div class="deck" data-deck>
-        <div class="deck__tabs" role="tablist" aria-label="My four projects, running live">
+        <div class="deck__tabs" role="tablist" aria-label="My three projects, running live">
           {projects.map((p, i) => (
             <button type="button" role="tab" class="deck__tab" id={`tab-${p.slug}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls="deck-view" tabindex={i === 0 ? 0 : -1} data-slug={p.slug} data-live={p.live ?? ''}>{p.name}</button>
           ))}
@@ -73,7 +72,7 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
 
     <section class="work wrap" id="work" aria-labelledby="work-h">
       <div class="sect-head">
-        <h2 id="work-h">Four projects</h2>
+        <h2 id="work-h">Three projects</h2>
         <p>What each one is for, what I did on it, and what it runs on.</p>
       </div>
       {projects.map((p, i) => <Project project={p} frame={i + 1} total={projects.length} />)}
@@ -87,7 +86,7 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
         <div class="about__text" data-reveal>
           <p class="about__big">I am interested in building practical digital solutions, and I learn fastest by shipping something a real person can use.</p>
           <p>I am a BS Information Technology student at the Polytechnic University of the Philippines in Manila, with IT helpdesk work immersion experience. I take the initiative on tasks, work with teammates, and keep learning whatever stack a project calls for.</p>
-          <p>The four projects above span plain JavaScript, Next.js, Supabase and Solidity. On larger builds I work with Claude Code.</p>
+          <p>The three projects above span plain JavaScript, Next.js and Supabase. On larger builds I work with Claude Code.</p>
         </div>
         <div class="skills" data-reveal>
           <h3>What I have used, and where</h3>

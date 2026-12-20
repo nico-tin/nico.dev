@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { Project } from '../data/profile';
-import dpxD from '../assets/projects/depinoyx-home-d.webp';
 
 interface Props { project: Project; frame: number; total: number; }
 const { project: p, frame, total } = Astro.props;
@@ -20,8 +19,6 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
       {p.repoNote && <li class="chapter__note">{p.repoNote}</li>}
     </ul>
   </header>
-
-  {p.slug === 'depinoyx' && <p class="chapter__lead"><strong>Not my repository.</strong> {p.role}</p>}
 
   <div class="chapter__visual">
     {embed && p.live && (
@@ -44,9 +41,6 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
           <iframe data-src={p.live} title={`${p.name}, the live site. Interactive.`} referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
         </div>
       </div>
-    )}
-    {p.slug === 'depinoyx' && (
-      <figure class="panel panel--wide"><Image src={dpxD} alt="DePinoyX color game prototype page: the headline DePinoy Color Game, powered by Core, on a dark background." widths={[780, 1200, 1600]} sizes={sizes} loading="lazy" /></figure>
     )}
   </div>
 
