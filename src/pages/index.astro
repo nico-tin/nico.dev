@@ -9,7 +9,8 @@ import isko from '../assets/projects/iskohanap-logo.webp';
 import dpxD from '../assets/projects/depinoyx-home-d.webp';
 import wings from '../assets/brand/nico-wings.jpg';
 
-const thumbs = [nobD, saintD, isko, dpxD];
+const bySlug = { saintlinkz: saintD, nobelaya: nobD, iskohanap: isko, depinoyx: dpxD } as const;
+const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
 ---
 <Base>
   <header class="mast">
@@ -49,10 +50,10 @@ const thumbs = [nobD, saintD, isko, dpxD];
         </div>
         <div class="deck__bar">
           <span class="deck__url" data-deck-url>{projects[0].live ? new URL(projects[0].live).host : ''}</span>
-          <a class="deck__more" href="#nobelaya" data-deck-more>About this project</a>
+          <a class="deck__more" href={`#${projects[0].slug}`} data-deck-more>About this project</a>
           <a class="deck__open" href={projects[0].live} target="_blank" rel="noopener" data-deck-open>Open in new tab<span class="sr"> (opens in a new tab)</span></a>
         </div>
-        <div class="deck__view" id="deck-view" role="tabpanel" aria-labelledby="tab-nobelaya" data-deck-view>
+        <div class="deck__view" id="deck-view" role="tabpanel" aria-labelledby={`tab-${projects[0].slug}`} data-deck-view>
           {projects.map((p, i) => (
             <figure class="deck__poster" data-poster={p.slug} hidden={i !== 0}>
               <Image src={thumbs[i]} alt="" widths={[640, 1200, 1600]} sizes="(min-width: 1000px) 1320px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />

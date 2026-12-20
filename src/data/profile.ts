@@ -23,9 +23,25 @@ export type Project = {
   repo?: string;
   repoNote?: string;
   demo?: { email: string; password: string };
+  highlight?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'saintlinkz',
+    format: 'Solo build, 2026',
+    highlight: true,
+    name: 'SAINTLINKZ',
+    tagline: 'A charm-bracelet shop where customers design the bracelet themselves, photos included.',
+    problem:
+      'A custom bracelet order has to name every charm, its position and its price before the shop can make it.',
+    solution:
+      'A bracelet builder where customers add charms, turn their own photos into photo charms and see the whole bracelet before ordering. It generates a short code the customer sends with the order form, and restores a design from a code. Pre-made designs, a full-bracelet picture to copy or save, size guide, care guide, order steps, FAQ and shop policies. An owner-only page manages the pre-made designs. Photo uploads sit behind a Turnstile bot check.',
+    role: 'I own the repository: 87 commits, February to December 2026. The December commits were made with Claude Code.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages', 'Pages Functions', 'Workers KV', 'Turnstile'],
+    live: 'https://saintlinkz.pages.dev/',
+    repo: 'https://github.com/nico-tin/SAINTLINKZ',
+  },
   {
     slug: 'nobelaya',
     format: 'Group project, 2026',
@@ -40,20 +56,6 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Supabase (PostgreSQL, Auth, Storage, Row Level Security)', 'Vercel'],
     live: 'https://nobelaya.vercel.app',
     repoNote: 'Repository is private',
-  },
-  {
-    slug: 'saintlinkz',
-    format: 'Solo build, 2026',
-    name: 'SAINTLINKZ',
-    tagline: 'A charm-bracelet shop where customers design the bracelet themselves.',
-    problem:
-      'A custom bracelet order has to name every charm, its position and its price before the shop can make it.',
-    solution:
-      'A bracelet builder over the full charm catalogue with live totals and stock counts. It generates a bracelet code the customer sends with the order form, and restores a design from a code. Also a size chart, care guide, order steps, FAQ and shop policies.',
-    role: 'I wrote the site: 31 commits, February to March 2026.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
-    live: 'https://saintlinkz.pages.dev/',
-    repo: 'https://github.com/nico-tin/SAINTLINKZ',
   },
   {
     slug: 'iskohanap',
@@ -101,14 +103,16 @@ export const skills = [
   { group: 'Backend and data', items: [
     ['Supabase: PostgreSQL, Auth, Storage, Row Level Security', 'Nobelaya, IskoHanap'],
     ['Node.js serverless function', 'Nobelaya'],
+    ['Cloudflare Pages Functions, Workers KV and Turnstile', 'SAINTLINKZ'],
   ]},
   { group: 'Smart contracts', items: [
     ['Hardhat and OpenZeppelin ERC-20', 'DePinoyX'],
   ]},
   { group: 'Tools and platforms', items: [
     ['Git and GitHub', 'all four'],
-    ['Vercel and GitHub Pages', 'Nobelaya, IskoHanap, SAINTLINKZ'],
-    ['Claude Code', 'Nobelaya, IskoHanap'],
+    ['Vercel', 'Nobelaya, IskoHanap'],
+    ['Cloudflare Pages', 'SAINTLINKZ'],
+    ['Claude Code', 'Nobelaya, IskoHanap, SAINTLINKZ'],
   ]},
 ] as const;
 

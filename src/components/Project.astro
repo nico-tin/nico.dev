@@ -9,11 +9,11 @@ const embed = p.slug === 'nobelaya' || p.slug === 'saintlinkz' || p.slug === 'is
 const host = p.live ? new URL(p.live).host + (new URL(p.live).pathname.replace(/\/$/, '')) : '';
 const sizes = '(min-width: 1000px) 780px, 100vw';
 ---
-<article class={`chapter chapter--${p.slug}`} id={p.slug} data-reveal>
+<article class={`chapter chapter--${p.slug}${p.highlight ? ' chapter--highlight' : ''}`} id={p.slug} data-reveal>
   <header class="chapter__head">
     <h3 class="chapter__name">{p.name}</h3>
     <p class="chapter__tag">{p.tagline}</p>
-    <p class="chapter__frame"><span>Frame {frame} of {total}</span><span>{p.format}</span></p>
+    <p class="chapter__frame">{p.highlight ? <span class="chapter__badge">Highlight project</span> : <span>Frame {frame} of {total}</span>}<span>{p.format}</span></p>
     <ul class="chapter__links">
       {p.live && <li><a class="btn btn--pink" href={p.live} target="_blank" rel="noopener">Live site<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
       {p.repo && <li><a class="btn btn--line" href={p.repo} target="_blank" rel="noopener">Code on GitHub<span class="sr"> for {p.name} (opens in a new tab)</span></a></li>}
