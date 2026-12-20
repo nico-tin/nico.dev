@@ -52,7 +52,7 @@ export const projects: Project[] = [
     solution:
       'A catalog filtered by genre, price and condition. One account can buy and, once an admin approves it, sell. Cart, wishlist, simulated checkout, seller orders and inventory, reviews, and Book Hunting requests that sellers answer with offers. Admins manage users, listings and genres.',
     role:
-      'Group project (Group 8). I own the repository and run its development, working with Claude Code. Checkout is simulated; no real payments.',
+      'Group project (Group 8) with classmates. The repository is mine and I run its development with Claude Code: 66 of its 320 commits are under my name, the rest are Claude Code (245), a teammate (8, mostly the About page, cart and reviews polish) and one sandbox commit. Checkout is simulated; no real payments.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Supabase (PostgreSQL, Auth, Storage, Row Level Security)', 'Vercel'],
     live: 'https://nobelaya.vercel.app',
     repoNote: 'Repository is private',
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     problem:
       'A campus needs one place where found items and lost reports can be matched, and where an owner can claim what is theirs.',
     solution:
-      'Students and staff sign in, browse found items by category and location, report what they lost, and claim an item. A staff panel handles found items, lost reports, claims, categories, locations and users. The live site shows the name IskoBalik.',
+      'Students and staff sign in, browse found items by category and location, report what they lost, and claim an item. A staff panel handles found items, lost reports, claims, categories, locations and users. The repository and project are called IskoHanap; the deployed site brands itself IskoBalik.',
     role: 'I own the repository and built it with Claude Code, in December 2026.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase (PostgreSQL, Auth, Storage, Row Level Security)', 'Vercel'],
     live: 'https://isko-hanap.vercel.app',
@@ -85,10 +85,14 @@ export const skills = [
     ['Next.js and React', 'IskoHanap'],
     ['Tailwind CSS', 'IskoHanap'],
   ]},
+  { group: 'Databases', items: [
+    ['PostgreSQL with Row Level Security', 'Nobelaya, IskoHanap'],
+    ['Workers KV (photo storage with expiry)', 'SAINTLINKZ'],
+  ]},
   { group: 'Backend and data', items: [
-    ['Supabase: PostgreSQL, Auth, Storage, Row Level Security', 'Nobelaya, IskoHanap'],
+    ['Supabase Auth and Storage', 'Nobelaya, IskoHanap'],
     ['Node.js serverless function', 'Nobelaya'],
-    ['Cloudflare Pages Functions, Workers KV and Turnstile', 'SAINTLINKZ'],
+    ['Cloudflare Pages Functions and Turnstile', 'SAINTLINKZ'],
   ]},
   { group: 'Smart contracts', items: [
     ['Hardhat and OpenZeppelin ERC-20', 'Core Global Gaming Hackathon'],
@@ -99,11 +103,15 @@ export const skills = [
     ['Cloudflare Pages', 'SAINTLINKZ'],
     ['Claude Code', 'Nobelaya, IskoHanap, SAINTLINKZ'],
   ]},
+  { group: 'Other', items: [
+    ['Helpdesk support', 'Work immersion, Imus Institute'],
+    ['Teamwork and handoffs on a shared repository', 'Nobelaya, hackathon'],
+  ]},
 ] as const;
 
 export const journey = [
-  { label: 'Studying', title: 'BS Information Technology', place: 'Polytechnic University of the Philippines, Manila' },
-  { label: 'Work immersion', title: 'IT Helpdesk Support Trainee', place: 'Imus Institute' },
-  { label: 'Hackathon, 2025', title: 'Core Global Gaming Hackathon', place: 'Team DePinoyX: ERC-20 token and ColorGame contracts' },
+  { label: 'Studying', title: 'BS Information Technology', place: 'Polytechnic University of the Philippines, Manila', note: 'Where the three projects started: each one was a way to apply what the courses teach to a real need.' },
+  { label: 'Work immersion', title: 'IT Helpdesk Support Trainee', place: 'Imus Institute', note: 'Work immersion in IT helpdesk support.' },
+  { label: 'Hackathon, 2025', title: 'Core Global Gaming Hackathon', place: 'Team DePinoyX: ERC-20 token and ColorGame contracts', note: 'Wrote Solidity contracts with Hardhat and OpenZeppelin as part of a team.' },
   { label: 'Hackathon, 2025', title: 'Pantropi-code 2025', place: 'PUP The Programmers’ Guild' },
 ];

@@ -35,10 +35,13 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
         <span class="line line--2"><span>Andrei</span></span>
         <span class="line line--3"><span class="outline">Cervantes</span></span>
       </h1>
-      <div class="cover__side">
-        <p class="cover__cta">
-          <a class="btn btn--pink btn--lg" href="#work">See the three projects</a>
-          <a class="btn btn--line btn--lg" href="#contact">Get in touch</a>
+      <div class="cover__intro">
+        <p class="cover__status"><span class="dot" aria-hidden="true"></span>BSIT student, PUP Manila</p>
+        <p class="cover__headline">I build digital products that solve real problems.</p>
+        <p class="cover__text">Aspiring software developer. I care about software engineering, product thinking and UI/UX, and I learn by shipping things people can use.</p>
+        <p class="cover__links">
+          <a class="btn btn--pink" href="#work">See projects</a>
+          <a class="btn btn--line" href="#contact">Get in touch</a>
         </p>
       </div>
       <div class="deck" data-deck>
@@ -84,12 +87,12 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
           <h2 id="about-h">About</h2>
         </div>
         <div class="about__text" data-reveal>
-          <p class="about__big">I am interested in building practical digital solutions, and I learn fastest by shipping something a real person can use.</p>
-          <p>I am a BS Information Technology student at the Polytechnic University of the Philippines in Manila, with IT helpdesk work immersion experience. I take the initiative on tasks, work with teammates, and keep learning whatever stack a project calls for.</p>
-          <p>The three projects above span plain JavaScript, Next.js and Supabase. On larger builds I work with Claude Code.</p>
+          <p class="about__big">I like the whole path from a messy problem to something a real person can use.</p>
+          <p>I am a BS Information Technology student at PUP Manila. Software development is what I do most, but I keep drifting toward the questions around it: what the product should do, who it is for, how it should feel, and how a team gets it done. That is why business analysis, UI/UX and project management interest me as much as code.</p>
+          <p>I learn by building. SAINTLINKZ came from a real shop's ordering problem, Nobelaya from a group of classmates, IskoHanap from a campus need. On the bigger builds I work with Claude Code, and I say so on each project.</p>
         </div>
         <div class="skills" data-reveal>
-          <h3>What I have used, and where</h3>
+          <h3>What I have used, and where it shows up</h3>
           {skills.map((g) => (
             <div class="skills__group">
               <h4>{g.group}</h4>
@@ -112,6 +115,7 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
             <span class="path__label">{j.label}</span>
             <span class="path__title">{j.title}</span>
             <span class="path__place">{j.place}</span>
+            {"note" in j && <span class="path__note">{j.note}</span>}
           </li>
         ))}
       </ol>
@@ -121,7 +125,7 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
       <div class="wrap contact__grid">
         <div>
           <h2 id="contact-h">Have a project or a role in mind?</h2>
-          <p>Tell me what it needs to do and who it is for.</p>
+          <p>Tell me what it needs to do and who it is for. I will tell you honestly how I would build it.</p>
         </div>
         <ul class="contact__list">
           {profile.email && <li><a class="contact__link" href={`mailto:${profile.email}`}>{profile.email}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>}
