@@ -36,9 +36,8 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
         <span class="line line--3"><span class="outline">Cervantes</span></span>
       </h1>
       <div class="cover__intro">
-        <p class="cover__status"><span class="dot" aria-hidden="true"></span>BSIT student, PUP Manila</p>
-        <p class="cover__headline">I build digital products that solve real problems.</p>
-        <p class="cover__text">Aspiring software developer. I care about software engineering, product thinking and UI/UX, and I learn by shipping things people can use.</p>
+        <p class="cover__headline">Building practical digital products through code, curiosity and <span class="nb">problem-solving</span>.</p>
+        <p class="cover__text">BSIT student at PUP Manila. I am interested in software development, product thinking and practical problem-solving.</p>
         <p class="cover__links">
           <a class="btn btn--pink" href="#work">See projects</a>
           <a class="btn btn--line" href="#contact">Get in touch</a>
@@ -88,8 +87,9 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
         </div>
         <div class="about__text" data-reveal>
           <p class="about__big">I like the whole path from a messy problem to something a real person can use.</p>
-          <p>I am a BS Information Technology student at PUP Manila. Software development is what I do most, but I keep drifting toward the questions around it: what the product should do, who it is for, how it should feel, and how a team gets it done. That is why business analysis, UI/UX and project management interest me as much as code.</p>
-          <p>I learn by building. SAINTLINKZ came from a real shop's ordering problem, Nobelaya from a group of classmates, IskoHanap from a campus need. On the bigger builds I work with Claude Code, and I say so on each project.</p>
+          <p>I am a BS Information Technology student at PUP Manila. Software development is what I do most, but the questions around it pull me in just as much: what the product should do, who it is for, and what the business behind it needs. That is why product development and business analysis interest me as much as code.</p>
+          <p>My approach is to start from the actual problem, build the smallest version someone can try, and fix what they run into. I take the initiative when something needs doing, and I have worked with classmates and teammates on shared repositories and hackathon code.</p>
+          <p>SAINTLINKZ is a solo build for a real shop. Nobelaya is a group project. IskoHanap started from a campus need. On the larger builds I work with Claude Code, and each project says so.</p>
         </div>
         <div class="skills" data-reveal>
           <h3>What I have used, and where it shows up</h3>
@@ -130,6 +130,7 @@ const thumbs = projects.map((p) => bySlug[p.slug as keyof typeof bySlug]);
         <ul class="contact__list">
           {profile.email && <li><a class="contact__link" href={`mailto:${profile.email}`}>{profile.email}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>}
           <li><a class="contact__link" href={profile.github} target="_blank" rel="noopener">github.com/nico-tin<span class="sr"> (opens in a new tab)</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>
+          {profile.resume && <li><a class="contact__link" href={profile.resume} target="_blank" rel="noopener">Résumé (PDF)<span class="sr"> (opens in a new tab)</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>}
           {profile.linkedin && <li><a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" /></svg></a></li>}
         </ul>
       </div>

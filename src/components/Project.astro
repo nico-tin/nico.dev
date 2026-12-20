@@ -1,11 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import type { Project } from '../data/profile';
+import shotPhoto from '../assets/projects/saintlinkz-photo.webp';
+import shotPreview from '../assets/projects/saintlinkz-preview.webp';
+import shotCode from '../assets/projects/saintlinkz-code.webp';
 
 interface Props { project: Project; frame: number; total: number; }
 const { project: p, frame, total } = Astro.props;
 const embed = p.slug === 'nobelaya' || p.slug === 'saintlinkz' || p.slug === 'iskohanap';
 const host = p.live ? new URL(p.live).host + (new URL(p.live).pathname.replace(/\/$/, '')) : '';
+const shots = p.slug === 'saintlinkz' ? [
+  { src: shotPhoto, n: '1', t: 'Photo charm', c: 'Drag, zoom and rotate a photo inside the link, in silver or gold. The photo shown is a sample image.' },
+  { src: shotPreview, n: '2', t: 'Whole bracelet', c: 'See every charm together before ordering, then copy or save the picture.' },
+  { src: shotCode, n: '3', t: 'Bracelet code', c: 'Generate a short code to send with the order, or paste one to bring a design back.' },
+] : [];
 const sizes = '(min-width: 1000px) 780px, 100vw';
 ---
 <article class={`chapter chapter--${p.slug}${p.highlight ? ' chapter--highlight' : ''}`} id={p.slug} data-reveal>
@@ -31,7 +39,7 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
         </div>
         {p.demo && (
           <div class="browser__demo">
-            <span class="browser__demo-title">Demo account</span>
+            <span class="browser__demo-title">Demo account, read-only</span>
             <span class="browser__cred"><span class="browser__k">Email</span><code>{p.demo.email}</code><button type="button" data-copy={p.demo.email}>Copy<span class="sr"> email</span></button></span>
             <span class="browser__cred"><span class="browser__k">Password</span><code>{p.demo.password}</code><button type="button" data-copy={p.demo.password}>Copy<span class="sr"> password</span></button></span>
             <span class="browser__demo-live" role="status" aria-live="polite"></span>
@@ -50,4 +58,16 @@ const sizes = '(min-width: 1000px) 780px, 100vw';
     <div><dt>My part</dt><dd>{p.role}</dd></div>
     <div><dt>Built with</dt><dd><ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
   </dl>
+  {shots.length > 0 && (
+    <ol class="shots" aria-label="Screens from the bracelet builder">
+      {shots.map((x) => (
+        <li class="shot">
+          <figure>
+            <Image src={x.src} alt={`${x.t}: screenshot of the SAINTLINKZ bracelet builder`} widths={[640, 960, 1440]} sizes="(min-width: 1000px) 420px, 100vw" loading="lazy" />
+            <figcaption><span class="shot__n">{x.n}</span><strong>{x.t}</strong><span>{x.c}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  )}
 </article>

@@ -8,6 +8,8 @@ export const profile = {
   // Not supplied yet. The contact section shows these only when they are set.
   email: 'nicolasandreiccervantes@gmail.com',
   linkedin: '',
+  // Not supplied yet. Shown in contact only when set (a link to a PDF in /public, or a URL).
+  resume: '',
 };
 
 export type Project = {
@@ -52,7 +54,7 @@ export const projects: Project[] = [
     solution:
       'A catalog filtered by genre, price and condition. One account can buy and, once an admin approves it, sell. Cart, wishlist, simulated checkout, seller orders and inventory, reviews, and Book Hunting requests that sellers answer with offers. Admins manage users, listings and genres.',
     role:
-      'Group project (Group 8) with classmates. The repository is mine and I run its development with Claude Code: 66 of its 320 commits are under my name, the rest are Claude Code (245), a teammate (8, mostly the About page, cart and reviews polish) and one sandbox commit. Checkout is simulated; no real payments.',
+      'A group project (Group 8) built with classmates. I own the repository and run its development with Claude Code. Of its 320 commits, 245 are Claude Code’s and 8 are a teammate’s (About page, cart, seller reviews, mobile polish). My 66 are the initial setup, the handoff docs and merging 63 pull requests. Checkout is simulated; no real payments.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Supabase (PostgreSQL, Auth, Storage, Row Level Security)', 'Vercel'],
     live: 'https://nobelaya.vercel.app',
     repoNote: 'Repository is private',
@@ -66,10 +68,10 @@ export const projects: Project[] = [
       'A campus needs one place where found items and lost reports can be matched, and where an owner can claim what is theirs.',
     solution:
       'Students and staff sign in, browse found items by category and location, report what they lost, and claim an item. A staff panel handles found items, lost reports, claims, categories, locations and users. The repository and project are called IskoHanap; the deployed site brands itself IskoBalik.',
-    role: 'I own the repository and built it with Claude Code, in December 2026.',
+    role: 'I own the repository and ran the build with Claude Code, December 5 to 9, 2026. All 45 commits are Claude Code’s.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase (PostgreSQL, Auth, Storage, Row Level Security)', 'Vercel'],
     live: 'https://isko-hanap.vercel.app',
-    repoNote: 'Repository is private. Use the demo account in the frame to look around.',
+    repoNote: 'Repository is private. The demo account below is read-only.',
     demo: { email: 'johndoe@gmail.com', password: '12345678' },
   },
 ];
